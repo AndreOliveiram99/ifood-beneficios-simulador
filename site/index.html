@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Regra do projeto: conceitual, não deve ser indexado -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Simulador de benefícios (projeto conceitual) · iFood Benefícios</title>
+  <meta name="description" content="Projeto conceitual de portfólio. Não é uma página oficial do iFood Benefícios.">
+  <meta name="theme-color" content="#DA0565">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script>
+    /* Antes de pintar: estado de movimento (evita "salto").
+       Começa pausado se o sistema pede menos movimento ou se a pessoa pausou antes. */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('motion'); } catch (e) {}
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.dataset.motion = saved ? saved : (reduce ? 'off' : 'on');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <!-- 2.4.1: primeiro foco leva direto à tarefa -->
+  <a class="skip-link" href="#hero-pessoas">Pular para o simulador</a>
+
+  <!-- Aviso conceitual (regra do projeto): fixo no topo, sempre visível -->
+  <div class="notice-bar" role="note">
+    <p><span class="notice-dot" aria-hidden="true"></span><strong>Projeto conceitual</strong> — não é uma página oficial<span class="nb-long"> do iFood Benefícios e não coleta dados</span>. <a href="#sobre">Sobre</a></p>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#topo" aria-label="iFood Benefícios, conceito: voltar ao topo">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">iFood <b>Benefícios</b></span>
+        <span class="badge badge--concept">Conceito</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#exemplo">Como calcula</a></li>
+          <li><a href="#saldos">Saldos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <!-- 2.2.2: pausar movimento. aria-pressed = pausado -->
+        <button type="button" class="btn btn--icon" id="motion-toggle" aria-pressed="false">
+          <span class="motion-icon" aria-hidden="true"></span>
+          <span class="motion-label">Pausar animações</span>
+        </button>
+        <a class="btn btn--dark btn--sm js-start" href="#hero-pessoas">Montar meu benefício <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO · pergunta 1 embutida (M1/H1: valor na 1ª tela) -->
+    <section class="hero on-brand" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="display">
+            <span class="line"><span class="line-inner">Quanto custa</span></span>
+            <span class="line"><span class="line-inner">o benefício</span></span>
+            <span class="line"><span class="line-inner">do <em class="accent">seu time?</em></span></span>
+          </h1>
+          <p class="hero-sub">Responda 2 perguntas e veja o custo para a empresa e o que cada pessoa recebe. <strong>Sem cadastro.</strong></p>
+
+          <form class="hero-form" id="form-pessoas" novalidate>
+            <div class="field">
+              <label for="hero-pessoas" class="field-label">Quantas pessoas vão receber?</label>
+              <div class="hero-form-row">
+                <div class="stepper stepper--lg" data-stepper data-min="1" data-max="100000" data-step="1">
+                  <button type="button" class="stepper-btn" data-step-dir="-1" aria-label="Diminuir pessoas">−</button>
+                  <input id="hero-pessoas" class="stepper-input" type="text" inputmode="numeric" autocomplete="off"
+                         value="80" aria-describedby="hero-pessoas-hint hero-pessoas-error">
+                  <button type="button" class="stepper-btn" data-step-dir="1" aria-label="Aumentar pessoas">+</button>
+                </div>
+                <button type="submit" class="btn btn--light btn--lg">Ver o custo <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
+              <p id="hero-pessoas-hint" class="field-hint">Você pode mudar depois.</p>
+              <p id="hero-pessoas-error" class="field-error" hidden></p>
+            </div>
+          </form>
+
+          <ul class="hero-proof" aria-label="Fatos do iFood Benefícios">
+            <li><strong>R$ 0</strong> de taxa de adesão e administração</li>
+            <li><strong>PAT</strong> credenciado</li>
+            <li><strong>11 mi+</strong> lugares com bandeira Elo</li>
+          </ul>
+          <p class="source">Fonte: beneficios.ifood.com.br, consultado em 03/12/2026.</p>
+        </div>
+
+        <!-- Visual: foto (H1) + cartão conceitual + etiquetas. Decorativo: o conteúdo real está no texto ao lado. -->
+        <div class="hero-visual" aria-hidden="true">
+          <figure class="media media--hero" data-parallax>
+            <img src="img/h1-hero.jpg" alt="" fetchpriority="high">
+            <figcaption class="media-ph"><b>H1 · Hero</b>img/h1-hero.jpg</figcaption>
+          </figure>
+          <div class="card3d card3d--hero" data-tilt>
+            <div class="card3d-face">
+              <span class="card3d-brand">benefícios</span>
+              <span class="card3d-chip"></span>
+              <span class="card3d-waves"></span>
+              <span class="card3d-tag">conceito</span>
+            </div>
+          </div>
+          <div class="chip chip--a" data-float><span class="chip-dot"></span>Refeição <strong>+ R$ 600</strong></div>
+          <div class="chip chip--b" data-float>Taxa de adesão <strong>R$ 0</strong></div>
+          <div class="chip chip--c" data-float><small>Exemplo · 80 pessoas</small><strong>R$ 48.000</strong><span>/mês</span></div>
+        </div>
+      </div>
+      <p class="supergraphic" aria-hidden="true"><span>benefícios</span></p>
+    </section>
+
+    <!-- SIMULADOR (aparece depois do hero) -->
+    <section id="simulador" class="simulator" aria-labelledby="sim-title" hidden>
+      <div class="container">
+        <h2 id="sim-title" class="visually-hidden">Simulador</h2>
+
+        <!-- Passo · Prioridades (cards com foto) -->
+        <form id="step-prioridades" class="step" novalidate>
+          <fieldset class="priorities" aria-describedby="prio-hint prio-error">
+            <legend class="step-legend">
+              <span class="step-count" aria-hidden="true">2/2</span>
+              <span class="h1" id="prio-title" tabindex="-1">O que o seu time mais precisa?</span>
+            </legend>
+            <p id="prio-hint" class="lead">Marque quantas quiser. Você ajusta tudo na próxima tela.</p>
+            <div class="priority-grid" id="priority-grid"><!-- preenchido por JS a partir de data.js --></div>
+            <p id="prio-error" class="field-error" hidden>Marque pelo menos uma opção para ver a simulação.</p>
+          </fieldset>
+          <div class="step-actions">
+            <button type="submit" class="btn btn--primary btn--lg">Ver minha simulação <span class="arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn--ghost" id="prio-back">Voltar</button>
+            <button type="button" class="btn btn--link" id="prio-scratch">Prefiro montar do zero</button>
+          </div>
+        </form>
+
+        <!-- Passo · Configurador + resumo -->
+        <div id="step-config" class="config-layout" hidden>
+          <div class="config-main">
+            <div class="config-head">
+              <h2 class="h1" id="config-title" tabindex="-1">Sua simulação para <span id="config-pessoas-label">80</span> pessoas</h2>
+              <div class="config-controls">
+                <div class="field field--inline">
+                  <label for="config-pessoas" class="field-label">Pessoas</label>
+                  <div class="stepper" data-stepper data-min="1" data-max="100000" data-step="1">
+                    <button type="button" class="stepper-btn" data-step-dir="-1" aria-label="Diminuir pessoas">−</button>
+                    <input id="config-pessoas" class="stepper-input" type="text" inputmode="numeric" autocomplete="off"
+                           value="80" aria-describedby="config-pessoas-error">
+                    <button type="button" class="stepper-btn" data-step-dir="1" aria-label="Aumentar pessoas">+</button>
+                  </div>
+                  <p id="config-pessoas-error" class="field-error" hidden></p>
+                </div>
+                <div class="pat-row">
+                  <label class="switch">
+                    <input type="checkbox" role="switch" id="pat-switch" aria-describedby="pat-help-text">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="switch-label">Minha empresa é PAT</span>
+                  </label>
+                  <!-- 1.4.13: disclosure clicável, sem tooltip de hover -->
+                  <details class="disclosure">
+                    <summary>O que é isso?</summary>
+                    <p id="pat-help-text">O PAT (Programa de Alimentação do Trabalhador) é um programa do governo. Empresas inscritas seguem regras próprias, como saldos de Refeição e Alimentação separados. <a href="#pat">Saiba mais</a>.</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="balance-group">
+              <legend class="h3">Sugeridos para você</legend>
+              <p class="group-empty" id="suggested-empty" hidden>Nenhum saldo sugerido. Ligue os saldos que quiser abaixo.</p>
+              <ul class="balance-list" id="list-suggested"></ul>
+            </fieldset>
+
+            <fieldset class="balance-group">
+              <legend class="h3">Outros saldos</legend>
+              <button type="button" class="btn btn--ghost" id="toggle-others" aria-expanded="false" aria-controls="list-others">Ver mais <span id="others-count">0</span> saldos</button>
+              <ul class="balance-list" id="list-others" hidden></ul>
+            </fieldset>
+
+            <p class="illustrative-note">
+              <span class="badge badge--illustrative">Valor ilustrativo</span>
+              Os valores sugeridos são só um ponto de partida, não preços nem médias de mercado. Ajuste para a realidade da sua empresa.
+            </p>
+          </div>
+
+          <!-- Resumo: "ticket" escuro, fixo no desktop; bottom sheet no mobile -->
+          <aside class="summary on-dark" id="summary" aria-labelledby="summary-title">
+            <div class="summary-sheet-head">
+              <h2 class="h3" id="summary-title">Resumo da simulação</h2>
+              <button type="button" class="btn btn--outline-light btn--sm summary-close" id="summary-close">Fechar</button>
+            </div>
+
+            <div class="summary-card" aria-hidden="true">
+              <div class="card3d card3d--mini">
+                <div class="card3d-face">
+                  <span class="card3d-brand">benefícios</span>
+                  <span class="card3d-chip"></span>
+                  <span class="card3d-waves"></span>
+                  <span class="card3d-tag">conceito</span>
+                </div>
+              </div>
+            </div>
+
+            <dl class="summary-figures">
+              <div class="figure figure--main">
+                <dt>Sua empresa investe</dt>
+                <dd><span class="number" id="sum-total">R$ 0</span><span class="per">/mês</span></dd>
+              </div>
+              <div class="figure">
+                <dt>Cada pessoa recebe</dt>
+                <dd><span class="number" id="sum-per-person">R$ 0</span><span class="per">/mês</span></dd>
+              </div>
+            </dl>
+            <ul class="summary-lines" id="sum-lines" aria-label="Saldos incluídos"></ul>
+            <p class="summary-empty" id="sum-empty" hidden>Ligue pelo menos um saldo para ver o custo.</p>
+
+            <p class="fee-line">Taxas de adesão e administração <strong>R$ 0</strong>
+              <a href="https://beneficios.ifood.com.br/" target="_blank" rel="noopener">fonte<span class="visually-hidden"> (abre em nova aba)</span></a></p>
+            <!-- S5: taxa zero ≠ de graça -->
+            <p class="fee-note">Taxa zero não é custo zero: você paga os créditos que o seu time recebe.</p>
+
+            <div class="pat-box" id="pat-box" hidden>
+              <p><strong>Incentivo do PAT.</strong> Empresas no PAT podem ter incentivo fiscal. Este simulador não calcula esse valor.
+                <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14442.htm" target="_blank" rel="noopener">Ler a Lei 14.442/2022<span class="visually-hidden"> (abre em nova aba)</span></a></p>
+            </div>
+
+            <p class="summary-disclaimer"><span class="badge badge--illustrative">Simulação</span> Valores ilustrativos. A proposta oficial vem de um especialista.</p>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn--light btn--block btn--lg" id="open-proposal">Receber essa proposta <span class="arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="btn btn--outline-light btn--block" id="download-summary">Baixar resumo (PDF)</button>
+              <p class="field-hint">O resumo abre a impressão do navegador: escolha "Salvar como PDF". Não pede nenhum dado.</p>
+            </div>
+          </aside>
+
+          <!-- 4.1.3: anúncio do total só quando a pessoa para de digitar -->
+          <p class="visually-hidden" aria-live="polite" id="sum-live"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA · o custo se formando (exemplo fixo; no desktop fica presa durante o scroll) -->
+    <section id="exemplo" class="cost-scene on-dark" aria-labelledby="scene-title">
+      <div class="cost-scene-inner container">
+        <div class="scene-copy">
+          <h2 id="scene-title" class="h1">Cada saldo que entra, o custo aparece.</h2>
+          <p class="lead">Sem planilha e sem vendedor: a conta é feita na hora, por pessoa e para a empresa.</p>
+          <div class="scene-figures">
+            <p class="scene-label">Sua empresa investe</p>
+            <p class="scene-number"><span id="scene-total">R$ 88.000</span><span class="per">/mês</span></p>
+            <p class="scene-sub">Cada pessoa recebe <strong id="scene-per">R$ 1.100</strong> · Taxas <strong>R$ 0</strong></p>
+            <p class="scene-note">Exemplo com 80 pessoas e valores ilustrativos.</p>
+          </div>
+          <a class="btn btn--light btn--lg js-start" href="#hero-pessoas">Fazer a conta do meu time <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ol class="scene-stack" aria-label="Saldos do exemplo">
+          <li class="scene-item" data-value="600">
+            <figure class="media"><img src="img/h1-hero.jpg" alt="" loading="lazy"><figcaption class="media-ph"><b>H1</b>img/h1-hero.jpg</figcaption></figure>
+            <div class="scene-item-text"><span>Refeição</span><strong>+ R$ 600</strong></div>
+          </li>
+          <li class="scene-item" data-value="300">
+            <figure class="media"><img src="img/p1-comer.jpg" alt="" loading="lazy"><figcaption class="media-ph"><b>P1</b>img/p1-comer.jpg</figcaption></figure>
+            <div class="scene-item-text"><span>Alimentação</span><strong>+ R$ 300</strong></div>
+          </li>
+          <li class="scene-item" data-value="200">
+            <figure class="media"><img src="img/p2-ir.jpg" alt="" loading="lazy"><figcaption class="media-ph"><b>P2</b>img/p2-ir.jpg</figcaption></figure>
+            <div class="scene-item-text"><span>Mobilidade</span><strong>+ R$ 200</strong></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="section how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="how-title" class="h1">E depois da simulação?</h2>
+          <p class="lead">Três passos até o time usar. Você só fala com um especialista quando quiser.</p>
+        </div>
+        <ol class="steps-list">
+          <li class="reveal"><span class="step-num" aria-hidden="true">01</span><h3 class="h3">Receba a proposta</h3><p>Um especialista confirma os valores com você.</p></li>
+          <li class="reveal"><span class="step-num" aria-hidden="true">02</span><h3 class="h3">Cadastre a empresa e o time</h3><p>Na plataforma de gestão.</p></li>
+          <li class="reveal"><span class="step-num" aria-hidden="true">03</span><h3 class="h3">Gere os cartões e carregue</h3><p>Depois da recarga, o time já usa.</p></li>
+        </ol>
+        <div class="steps-progress" aria-hidden="true"><span class="steps-progress-bar"></span></div>
+        <p class="source">Passos resumidos de "Saiba como começar" (beneficios.ifood.com.br). Sem promessa de prazo, porque o site oficial não informa.</p>
+      </div>
+    </section>
+
+    <!-- OS SALDOS · bento com fotos -->
+    <section id="saldos" class="section section--alt" aria-labelledby="saldos-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="saldos-title" class="h1">Um cartão, vários saldos.</h2>
+          <p class="lead">Combine os saldos que fazem sentido para o seu time. Cada um tem regras de uso próprias.</p>
+        </div>
+        <ul class="bento" id="saldo-grid"><!-- preenchido por JS --></ul>
+        <p class="source">Descrições baseadas em beneficios.ifood.com.br, consultado em 03/12/2026.</p>
+      </div>
+    </section>
+
+    <!-- POR QUE · números grandes, só fatos com fonte -->
+    <section class="section why on-brand" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title" class="h1">Por que iFood Benefícios</h2>
+        <ul class="why-grid">
+          <li class="stat reveal"><p class="stat-value">R$ 0</p><h3 class="h3">Taxa de adesão e administração</h3></li>
+          <li class="stat reveal"><p class="stat-value">11 mi+</p><h3 class="h3">Lugares que aceitam</h3><p>Bandeira Elo e app iFood.</p></li>
+          <li class="stat reveal"><p class="stat-value">PAT</p><h3 class="h3">Credenciado desde 2019</h3><p>Desde 06/05/2019.</p></li>
+          <li class="stat reveal"><p class="stat-value">Clube</p><h3 class="h3">Vantagens no app iFood</h3><p>Cupons e Clube iFood para quem recebe. <a href="https://beneficios.ifood.com.br/" target="_blank" rel="noopener">Condições no site oficial<span class="visually-hidden"> (abre em nova aba)</span></a>.</p></li>
+        </ul>
+        <p class="source">Fonte: beneficios.ifood.com.br, consultado em 03/12/2026.</p>
+      </div>
+    </section>
+
+    <!-- PAT · texto + link; sem número (decisão da Etapa 1) -->
+    <section id="pat" class="section pat" aria-labelledby="pat-title">
+      <div class="container pat-grid">
+        <figure class="media media--pat reveal">
+          <img src="img/pat.jpg" alt="" loading="lazy">
+          <figcaption class="media-ph"><b>PAT</b>img/pat.jpg</figcaption>
+        </figure>
+        <div class="pat-copy">
+          <h2 id="pat-title" class="h1">O que é o PAT e por que importa</h2>
+          <p class="lead reveal">O Programa de Alimentação do Trabalhador é um programa do governo para benefícios de alimentação. Empresas inscritas seguem regras próprias, como saldos de refeição e alimentação separados, e podem ter incentivo fiscal.</p>
+          <p class="reveal">As regras estão na <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14442.htm" target="_blank" rel="noopener">Lei 14.442/2022<span class="visually-hidden"> (abre em nova aba)</span></a> e no <a href="https://www.gov.br/trabalho-e-emprego/pt-br/servicos/empregador/programa-de-alimentacao-do-trabalhador-pat" target="_blank" rel="noopener">site do Ministério do Trabalho<span class="visually-hidden"> (abre em nova aba)</span></a>.</p>
+          <p class="callout reveal">Este simulador não calcula incentivo fiscal. Confirme com o seu contador.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS -->
+    <section id="duvidas" class="section section--alt" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <h2 id="faq-title" class="h1">Dúvidas frequentes</h2>
+        <div class="faq">
+          <details><summary>O valor da simulação é o preço final?</summary><p>Não. É uma estimativa com valores ilustrativos. A proposta oficial vem de um especialista.</p></details>
+          <details><summary>Se a taxa é zero, quanto a empresa paga?</summary><p>O valor dos créditos que o time recebe. Na simulação, é o "Sua empresa investe".</p></details>
+          <details><summary>Preciso me cadastrar para simular?</summary><p>Não. Você só deixa dados se quiser receber a proposta.</p></details>
+          <details><summary>Minha empresa precisa estar no PAT?</summary><p>Não para simular. Se estiver, marque "Minha empresa é PAT" para ver as regras.</p></details>
+          <details><summary>Mobilidade substitui o Vale-Transporte?</summary><p>Não, segundo o próprio iFood Benefícios.</p></details>
+          <details><summary>Este site é oficial?</summary><p>Não. É um projeto conceitual de portfólio.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL · foto do time -->
+    <section class="final-cta on-dark" aria-labelledby="final-title">
+      <figure class="media media--cover" data-parallax>
+        <img src="img/cta-time.jpg" alt="" loading="lazy">
+        <figcaption class="media-ph"><b>CTA · Time</b>img/cta-time.jpg</figcaption>
+      </figure>
+      <div class="container final-inner">
+        <h2 id="final-title" class="display">Pronto para ver o custo do <em class="accent">seu time?</em></h2>
+        <a class="btn btn--light btn--lg js-start" href="#hero-pessoas">Montar meu benefício <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark" id="sobre">
+    <div class="container footer-grid">
+      <p class="footer-word" aria-hidden="true">benefícios<span>conceito</span></p>
+      <div class="footer-text">
+        <p><strong>Projeto conceitual de André Carvalho, Product Designer.</strong> iFood e iFood Benefícios são marcas de seus respectivos donos. Este site não é afiliado ao iFood e não coleta nem envia dados.</p>
+        <p>Imagens geradas com IA (Midjourney e Gemini) para este projeto conceitual.</p>
+        <p>Fontes consultadas em 03/12/2026:
+          <a href="https://beneficios.ifood.com.br/" target="_blank" rel="noopener">beneficios.ifood.com.br</a> ·
+          <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14442.htm" target="_blank" rel="noopener">Lei 14.442/2022</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra de resumo do mobile (abre o bottom sheet) -->
+  <div class="summary-bar on-dark" id="summary-bar" hidden>
+    <p class="summary-bar-figures">
+      <span><strong id="bar-total">R$ 0</strong>/mês</span>
+      <span class="summary-bar-sub"><span id="bar-per-person">R$ 0</span> por pessoa</span>
+    </p>
+    <button type="button" class="btn btn--light btn--sm" id="open-summary" aria-controls="summary" aria-expanded="false">Ver resumo</button>
+  </div>
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+
+  <!-- Pedido de proposta. <dialog> nativo: foco preso e Esc de graça.
+       NÃO tem action nem fetch: nada é enviado (regra do projeto). -->
+  <dialog class="proposal" id="proposal" aria-labelledby="proposal-title">
+    <div class="proposal-inner">
+      <div class="proposal-head">
+        <h2 class="h2" id="proposal-title" tabindex="-1">Receba essa proposta</h2>
+        <button type="button" class="btn btn--ghost btn--sm" data-close-proposal>Fechar</button>
+      </div>
+
+      <div id="proposal-form-view">
+        <p>Um especialista retorna com a proposta oficial. Sua simulação vai junto, para você não repetir nada.</p>
+        <div class="proposal-plan" id="proposal-plan"></div>
+        <button type="button" class="btn btn--link" data-close-proposal>Editar simulação</button>
+
+        <div class="notice notice--concept" role="note">Projeto conceitual: este formulário não envia dados.</div>
+
+        <form id="proposal-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="f-nome">Nome</label>
+            <input class="input" id="f-nome" name="nome" type="text" autocomplete="name" aria-describedby="f-nome-error">
+            <p class="field-error" id="f-nome-error" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f-email">E-mail corporativo</label>
+            <input class="input" id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-error">
+            <p class="field-error" id="f-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f-tel">WhatsApp com DDD</label>
+            <input class="input" id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="f-tel-error">
+            <p class="field-error" id="f-tel-error" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f-empresa">Empresa</label>
+            <input class="input" id="f-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="f-empresa-error">
+            <p class="field-error" id="f-empresa-error" hidden></p>
+          </div>
+          <!-- Consentimento separado do envio e desmarcado (corrige o site atual) -->
+          <label class="checkbox">
+            <input type="checkbox" name="consent">
+            <span>Aceito receber contato por e-mail e WhatsApp.</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block btn--lg">Enviar simulação</button>
+        </form>
+      </div>
+
+      <div id="proposal-done-view" hidden>
+        <p class="h2" id="done-title" tabindex="-1">Pronto! (simulação)</p>
+        <p>Neste projeto nada foi enviado. Na versão real, um especialista receberia:</p>
+        <div class="proposal-plan" id="done-plan"></div>
+        <div class="step-actions">
+          <button type="button" class="btn btn--secondary" id="done-download">Baixar resumo (PDF)</button>
+          <button type="button" class="btn btn--ghost" data-close-proposal data-restart>Voltar ao início</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Resumo para impressão/PDF. Só aparece no print. -->
+  <section class="print-summary" id="print-summary" aria-hidden="true"></section>
+
+  <!-- Movimento: bibliotecas por CDN. Se falharem, a página funciona igual (sem animação). -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/media.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/simulator.js" defer></script>
+</body>
+</html>

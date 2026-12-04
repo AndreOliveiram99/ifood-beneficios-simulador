@@ -1,0 +1,16 @@
+# Dados do teste de usabilidade: a planilha recebe respostas de participantes.
+# Fica fora do repositório para não publicar dados de pessoas por engano.
+*.xlsx
+~$*.xlsx
+gravacoes/
+
+# Configurações locais e caches de ferramentas
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.vercel/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

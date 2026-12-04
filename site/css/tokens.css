@@ -1,0 +1,117 @@
+/* =========================================================================
+   TOKENS — v2 (direção de arte da Etapa 6a, referência de nível visual analisada)
+   Projeto conceitual, não oficial.
+   Regra: componentes usam tokens SEMÂNTICOS. Trocar o visual = mexer aqui.
+   Contrastes calculados (WCAG 2.1, PowerShell, 03/12/2026) anotados ao lado.
+   ========================================================================= */
+:root {
+  /* ---------- Primitivos (cores amostradas de beneficios.ifood.com.br) ---------- */
+  --magenta-600: #DA0565;  /* fundo de destaque (hero, "Por que") */
+  --wine-700:    #B5004C;  /* ação */
+  --wine-900:    #69022D;
+  --wine-950:    #1F0712;  /* cenas escuras, resumo, rodapé */
+  --wine-925:    #2E0B1B;  /* superfícies sobre o escuro */
+  --wine-50:     #FBEFF3;
+  --mint-300:    #91F5CD;  /* acento: número, foco e CTA sobre cor */
+  --sun-300:     #FFE15A;  /* acento secundário, só em texto grande */
+  --cream-50:    #FDF8F1;
+  --cream-100:   #F6EEE3;
+  --ink:         #1F0712;
+  --ink-soft:    #5E4A51;
+  --on-dark-soft:#D9C3CB;
+  --line:        #E6D9CF;
+  --line-strong: #8F7A82;  /* bordas de campo (≥3:1) */
+  --neutral-0:   #FFFFFF;
+  --neutral-100: #F5F5F5;
+  --neutral-600: #666666;
+  --error:   #C4001F;
+  --warning-fg: #7A4A00;
+  --warning-bg: #FFF4E0;
+  --info: #1F4FB5;
+
+  /* ---------- Semânticos ---------- */
+  --color-bg-page: var(--cream-50);
+  --color-bg-section-alt: var(--cream-100);
+  --color-bg-surface: var(--neutral-0);
+  --color-bg-muted: var(--cream-100);
+  --color-bg-brand: var(--magenta-600);
+  --color-bg-dark: var(--wine-950);
+  --color-bg-dark-surface: var(--wine-925);
+  --color-bg-selected: var(--wine-50);
+
+  --color-text-primary: var(--ink);              /* 19.14:1 branco · 16.64:1 cream-100 */
+  --color-text-secondary: var(--ink-soft);       /* 8.16:1 branco · 7.09:1 cream-100 */
+  --color-text-on-brand: var(--neutral-0);       /* 5.01:1 sobre magenta */
+  --color-text-on-dark: var(--neutral-0);        /* 19.14:1 */
+  --color-text-on-dark-soft: var(--on-dark-soft);/* 11.5:1 */
+  --color-text-accent-on-dark: var(--mint-300);  /* 14.71:1 */
+  --color-text-accent-on-brand: var(--mint-300); /* 3.85:1 → SÓ texto grande (≥24px bold) */
+  --color-text-link: var(--wine-700);            /* 6.84:1, sempre sublinhado */
+  --color-text-selected: var(--wine-900);
+  --color-text-error: var(--error);
+
+  --color-action-primary-bg: var(--wine-700);    /* branco 6.84:1 */
+  --color-action-primary-bg-hover: var(--wine-900);
+  --color-action-primary-fg: var(--neutral-0);
+  --color-action-light-bg: var(--mint-300);      /* ink 14.71:1 */
+  --color-action-light-fg: var(--ink);
+  --color-action-dark-bg: var(--ink);            /* branco 19.14:1 */
+  --color-action-dark-fg: var(--neutral-0);
+  --color-action-disabled-bg: var(--neutral-100);
+  --color-action-disabled-fg: var(--neutral-600);/* 5.27:1 */
+
+  --color-border-input: var(--line-strong);
+  --color-border-selected: var(--wine-700);
+  --color-border-error: var(--error);
+  --color-border-divider: var(--line);
+
+  --color-focus-ring: var(--info);
+  --color-focus-ring-on-brand: var(--mint-300);
+
+  --color-badge-illustrative-bg: var(--warning-bg);
+  --color-badge-illustrative-fg: var(--warning-fg); /* 6.86:1 */
+
+  /* ---------- Tipografia ----------
+     Display: Bricolage Grotesque (grotesca com personalidade, pesada, boa em números grandes).
+     Texto: Figtree (geométrica e arredondada, conversa com a marca).
+     Substitutas gratuitas das fontes proprietárias; decisão final no Figma. */
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-black: 800;
+
+  /* Escala fluida: um valor só para mobile e desktop */
+  --size-super:  clamp(6rem, 24vw, 22rem);
+  --size-display: clamp(2.75rem, 6.4vw, 6.25rem);  --lh-display: 0.92;
+  --size-h1: clamp(2.25rem, 4.6vw, 4.25rem);       --lh-h1: 0.98;
+  --size-h2: clamp(1.75rem, 2.8vw, 2.5rem);        --lh-h2: 1.05;
+  --size-h3: clamp(1.25rem, 1.6vw, 1.5rem);        --lh-h3: 1.2;
+  --size-number-xl: clamp(2.75rem, 5.6vw, 5.5rem); --lh-number-xl: 0.95;
+  --size-body-lg: clamp(1.0625rem, 1.3vw, 1.25rem);--lh-body-lg: 1.5;
+  --size-body: 1rem;        --lh-body: 1.55;
+  --size-small: 0.875rem;   --lh-small: 1.45;
+  --size-caption: 0.75rem;  --lh-caption: 1.35;
+
+  /* ---------- Espaçamento (base 4) ---------- */
+  --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 48px;
+  --space-9: 64px; --space-10: 80px; --space-11: 120px; --space-12: 160px;
+  --section-gap: clamp(72px, 10vw, 144px);
+
+  /* ---------- Raio ---------- */
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px;
+  --radius-2xl: 36px; --radius-pill: 999px;
+
+  /* ---------- Outros ---------- */
+  --target-min: 44px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --shadow-soft: 0 10px 30px rgba(31, 7, 18, 0.10);
+  --shadow-lift: 0 30px 60px -20px rgba(31, 7, 18, 0.45);
+  --shadow-glow: 0 40px 120px -20px rgba(218, 5, 101, 0.55);
+  --container: 1320px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --notice-h: 32px;
+  --header-h: 64px;
+  --summary-bar-h: 76px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}

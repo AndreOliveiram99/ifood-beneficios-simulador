@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/**"
+        ],
+        "createdAt": "2026-12-04T02:05:53.427Z",
+        "reason": "Claude: cream #FDF8F1 amostrado do site oficial beneficios.ifood.com.br (Etapa 1/4), é cor da marca, não escolha por reflexo"
+      }
+    ]
+  }
+}
